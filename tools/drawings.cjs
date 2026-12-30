@@ -35,8 +35,8 @@ ${down ? `<g transform="rotate(-43 735 945)"><path d="${visor}" fill="#004848" s
 <path d="${visor}" fill="none" stroke="${C}" stroke-width="${down ? 24 : 15}" ${down ? 'transform="rotate(-43 735 945)"' : ''}/></g>`;
     } });
 module.exports = {
-  helmet: helmet(true),
-  'visor-up': helmet(false),
+  helmet: helmet(false),
+  'visor-down': helmet(true),
   wheel: { cols: 48, rows: 24, frames: 30, draw: (t) => wheel(240, 240, 232, t * 180) },
   engine: { cols: 48, rows: 24, frames: 24, draw: (t) => {
     const cx = 240, cy = 372, r = 50, L = 150, a = t * 2 * Math.PI, s = r * Math.sin(a), h = r * Math.cos(a), top = cy - h - Math.sqrt(L * L - s * s) - 34;
