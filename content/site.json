@@ -1,0 +1,16 @@
+{
+  "name": "Arun Hariharan",
+  "role": "AI/ML and systems engineer",
+  "description": "Arun Hariharan builds high-performance systems in Rust and machine learning in Python. An interactive terminal portfolio.",
+  "neofetch": [
+    ["os", "PES University, CS (AI & ML), 2024 to 2028"],
+    ["host", "Bangalore, India"],
+    ["shell", "sorb, which I wrote"],
+    ["languages", "Rust, Python, C, C++"],
+    ["last job", "ISRO-sponsored research, Jun to Jul 2026"]
+  ],
+  "home": { "label": "Bangalore", "lat": 12.97, "lon": 77.59 },
+  "startWith": ["projects", "research", "games", "help"],
+  "logo": "orbit",
+  "defaultTheme": "sorb"
+}
