@@ -9,8 +9,9 @@ interface Art { cols: number; rows: number; frames: string[][] }
 const ART = art as Record<string, Art>;
 
 export const MARKS: Mark[] = [
+  { id: 'helmet', note: 'my own helmet, visor down', label: 'A red, black and silver motorcycle helmet with its visor down, set in terminal characters' },
+  { id: 'visor-up', note: 'the same helmet, visor up', label: 'A red, black and silver motorcycle helmet with its visor up, set in terminal characters' },
   { id: 'wheel', note: 'a slick on its rim, always turning', label: 'A racing wheel set in terminal characters, turning' },
-  { id: 'helmet', note: 'my own helmet, visor up', label: 'A red, black and silver motorcycle helmet with its visor up, set in terminal characters' },
   { id: 'engine', note: 'one cylinder, cut open and running', label: 'A piston engine set in terminal characters, running' },
   { id: 'car', note: 'an F1 car at speed', label: 'An F1 car set in terminal characters, driving' },
 ];

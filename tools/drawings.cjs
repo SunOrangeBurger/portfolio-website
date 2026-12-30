@@ -9,20 +9,19 @@ const wheel = (cx, cy, r, deg, spokes = 6) => {
 ${Array.from({ length: spokes }, (_, i) => `<path transform="rotate(${(i * 360) / spokes})" d="M-13 -30L-20 -132H20L13 -30Z" fill="${m(215)}"/>`).join('')}</g>
 <circle r="44" fill="#000"/><circle r="34" fill="${O}"/></g>`;
 };
-module.exports = {
-  // Traced from photos of Arun's own helmet, visor up, in the photo's own coordinates (22.5 by 45 to a character).
-  helmet: { cols: 64, rows: 26, frames: 1,
-    text: [[18, 17, ' R I C C O ', 'c'], ...[[455, 665], [608, 745], [965, 1300], [1072, 1300], [1170, 1300]].map(([x, y]) => [Math.floor((x + 40) / 22.5), Math.floor((y - 425) / 45), 'x', 'c'])],
+// Traced from photos of Arun's own helmet, in the photo's own coordinates (22.5 by 45 to a character). The visor turns about its pivot.
+const helmet = (down) => ({ cols: 66, rows: 26, frames: 1,
+    text: [[20, 17, ' R I C C O ', 'c'], ...[...(down ? [[500, 690], [640, 760]] : [[455, 665], [608, 745]]), [965, 1300], [1072, 1300], [1170, 1300]].map(([x, y]) => [Math.floor((x + 85) / 22.5), Math.floor((y - 425) / 45), 'x', 'c'])],
     draw: () => {
       const K = '#000078', S = '#00d8d8', C = '#ffff00', R = '#ff0000', H = '#ff00ff';
       const visor = 'M75 530C200 470 420 440 580 455C640 560 660 640 680 720C760 780 840 860 835 950C825 1010 780 1030 740 1030L640 1010L480 950L240 690Z';
-      return `<g transform="scale(.44444) translate(40 -425)"><path d="${visor}" fill="#004c4c"/>
+      return `<g transform="scale(.44444) translate(85 -425)">${down ? "" : `<path d="${visor}" fill="#004c4c"/>`}
 <path d="M240 735C290 620 430 480 720 470C980 470 1160 640 1250 800L1340 960C1390 1040 1400 1130 1360 1200L1250 1290L1150 1370L1090 1500L1000 1565L700 1560L300 1530L40 1490C-30 1400 -30 1250 10 1160L100 1040L190 1020L480 990L480 960L340 840Z" fill="${K}" stroke="#0000ff" stroke-width="16"/>
-<path d="M70 1125L190 1050L480 1000L510 1120L130 1150Z" fill="#000022"/>
+${down ? "" : `<path d="M70 1125L190 1050L480 1000L510 1120L130 1150Z" fill="#000022"/>`}
 <path d="M620 512L760 500C900 512 1020 565 1090 640L900 625L790 560L650 570Z" fill="${S}"/><path d="M700 685L880 645L1030 655C1150 720 1230 830 1275 930L1230 905L980 885L830 770Z" fill="${S}"/>
 <path d="M985 535C1090 610 1160 690 1225 790" fill="none" stroke="${C}" stroke-width="20"/>
 <path d="M410 590L590 700L880 645L800 575L735 580L640 595L540 625Z" fill="${R}"/><path d="M560 628L650 612L740 600L775 620L605 650Z" fill="#700000"/>
-<path d="M415 810L605 850V945L490 885Z" fill="${R}"/>
+${down ? "" : `<path d="M415 810L605 850V945L490 885Z" fill="${R}"/>`}
 <path d="M835 910L985 1000L835 970Z" fill="${H}"/>
 <path d="M835 975L990 1005L1235 930L1205 1005L960 1065L715 1108L790 1040Z" fill="${R}"/><path d="M1240 945L1315 895L1295 960L1212 1005Z" fill="${C}"/>
 <path d="M1060 1145L1270 1080V1130L1200 1265L930 1270L1000 1180Z" fill="${S}"/>
@@ -30,9 +29,14 @@ module.exports = {
 <path d="M370 1405L820 1262L790 1330L690 1440L670 1505L340 1495Z" fill="${H}"/><path d="M880 1318L1130 1335L1060 1400L930 1455L750 1450Z" fill="${H}"/><path d="M-10 1330L265 1325L245 1380L60 1430L0 1440Z" fill="${H}"/>
 <path d="M270 1325L480 1305L745 1240L560 1328L315 1395L298 1488L38 1488L70 1430L250 1385Z" fill="${R}"/>
 <path d="M850 1455L980 1445L1080 1405L1150 1365L1100 1440L1000 1485Z" fill="${R}"/>
+${down ? `<g transform="rotate(-43 735 945)"><path d="${visor}" fill="#004848" stroke="#000" stroke-width="60" paint-order="stroke"/>
+<path d="M190 520L290 495L470 920L390 830Z" fill="#00d0d0"/><path d="M345 482L385 474L540 960L505 945Z" fill="#00d0d0"/></g>` : ''}
 <circle cx="735" cy="945" r="78" fill="#000060"/><circle cx="735" cy="945" r="46" fill="none" stroke="${S}" stroke-width="20"/>
-<path d="${visor}" fill="none" stroke="${C}" stroke-width="15"/></g>`;
-    } },
+<path d="${visor}" fill="none" stroke="${C}" stroke-width="${down ? 24 : 15}" ${down ? 'transform="rotate(-43 735 945)"' : ''}/></g>`;
+    } });
+module.exports = {
+  helmet: helmet(true),
+  'visor-up': helmet(false),
   wheel: { cols: 48, rows: 24, frames: 30, draw: (t) => wheel(240, 240, 232, t * 180) },
   engine: { cols: 48, rows: 24, frames: 24, draw: (t) => {
     const cx = 240, cy = 372, r = 50, L = 150, a = t * 2 * Math.PI, s = r * Math.sin(a), h = r * Math.cos(a), top = cy - h - Math.sqrt(L * L - s * s) - 34;
