@@ -4,7 +4,7 @@ import { buildTree, escapeHtml, type Site } from './content';
 import { GAMES } from './games';
 import { play, type Scores } from './games/runner';
 import { mountGlobe } from './globe';
-import { MARKS } from './marks';
+import { MARKS, mountSigns, signHtml } from './marks';
 import { Shell } from './shell';
 import { THEMES } from './themes';
 
@@ -73,7 +73,7 @@ async function exec(line: string) {
     entry.classList.add('hero');
     const art = document.createElement('div');
     art.className = 'art';
-    if (logo !== 'globe') art.innerHTML = (MARKS.find((m) => m.id === logo) ?? MARKS[0]).svg;
+    if (logo !== 'globe') art.innerHTML = signHtml(MARKS.find((m) => m.id === logo) ?? MARKS.find((m) => m.id === site.logo) ?? MARKS[0]);
     else {
       const projects = tree.find((e) => e.slug === 'projects');
       const canvas = document.createElement('canvas');
@@ -87,6 +87,7 @@ async function exec(line: string) {
   out.innerHTML = result.html;
   entry.append(out);
   log.append(entry);
+  mountSigns(entry);
   while (log.children.length > 60) log.firstElementChild!.remove();
   if (effect?.type === 'theme') { setTheme(effect.id); store.set('theme', effect.id); }
   if (effect?.type === 'open') window.open(effect.url, '_blank', 'noopener');

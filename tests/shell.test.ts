@@ -91,8 +91,8 @@ describe('shell', () => {
     expect(s.exec('sorb-tetris').effect).toEqual({ type: 'game', id: 'tetris' });
     expect(s.exec('snake').effect).toEqual({ type: 'game', id: 'snake' });
     expect(s.exec('open one').effect).toEqual({ type: 'open', url: 'https://example.com/one' });
-    expect(s.exec('logo lock').effect).toEqual({ type: 'logo', id: 'lock' });
-    expect(text(s.exec('logo').html)).toContain('orbit');
+    expect(s.exec('logo helmet').effect).toEqual({ type: 'logo', id: 'helmet' });
+    expect(text(s.exec('logo').html)).toContain('helmet');
     expect(s.exec('clear').effect).toEqual({ type: 'clear' });
   });
 });

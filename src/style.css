@@ -87,12 +87,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero .out h2 { font-size: 50px; line-height: 1; }
 .hero .kv { grid-template-columns: 6.4em minmax(0, 1fr); }
 .art canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: manipulation; }
-.art svg { display: block; width: min(100%, 400px); margin: 8px auto; overflow: visible; }
-.craft { offset-path: path('M-142 0A142 46 0 0 0 142 0A142 46 0 0 0 -142 0'); offset-rotate: 0deg; offset-distance: 34%; }
-.craft.far { visibility: hidden; }
-.out .marks { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.sign { width: 100%; }
+.sign pre { margin: 0; padding: 0; background: none; overflow: hidden; font-weight: 700; user-select: none; -webkit-user-select: none; }
+.sign i { font-style: normal; color: var(--fg); }
+.sign .o { color: var(--sun); }
+.sign .m { color: var(--dir); }
+.sign .far { opacity: .62; }
+.out .marks { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 36px; align-items: end; }
 .marks li { display: flex; flex-direction: column; align-items: flex-start; }
-.marks svg { width: min(100%, 210px); margin-bottom: 10px; overflow: visible; }
+.marks .sign { max-width: 384px; margin-bottom: 6px; }
 
 #prompt { display: flex; align-items: center; gap: 10px; margin: 0; }
 #ps1 { flex: none; max-width: 70%; overflow-wrap: anywhere; }
@@ -132,8 +135,8 @@ nav { flex: none; background: var(--panel); padding-bottom: env(safe-area-inset-
 @media (max-width: 860px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
   .art canvas { width: min(100%, 330px); margin-inline: auto; }
-  .art svg { width: 210px; }
-  .out .marks { gap: 18px; }
+  .art .sign { max-width: 330px; margin-inline: auto; }
+  .out .marks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 18px; align-items: start; }
 }
 @media (max-width: 560px) {
   body { font-size: 18px; }
@@ -144,12 +147,6 @@ nav { flex: none; background: var(--panel); padding-bottom: env(safe-area-inset-
   .rows li > button { padding-bottom: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* One lap in 16 seconds. The near copy shows for the front half of the lap, the far copy for the back half, behind the sun. */
-  .craft { animation: lap 16s linear infinite, front 16s step-end infinite; }
-  .craft.far { animation-name: lap, back; }
-  @keyframes lap { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-  @keyframes front { 0% { visibility: visible; } 50% { visibility: hidden; } }
-  @keyframes back { 0% { visibility: hidden; } 50% { visibility: visible; } }
   .entry { animation: in 0.2s ease-out; }
   @keyframes in { from { transform: translateY(8px); } }
 }

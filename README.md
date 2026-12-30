@@ -47,6 +47,7 @@ Import the repository at vercel.com/new. Vercel recognises Vite, so the default 
 | Path | What it holds |
 | --- | --- |
 | `src/shell.ts` | The commands |
-| `src/marks.ts` | The logos |
+| `src/marks.ts` | The ASCII signs, drawn from `src/ascii.json` |
+| `tools/` | The drawings behind the signs, and the scripts that turn them into characters (needs Chrome, `playwright-core`, Python with `numpy` and `pillow`) |
 | `src/style.css`, `src/themes.ts` | The colour themes |
 | `src/games/` | One file per game, and `runner.ts`, which runs them |

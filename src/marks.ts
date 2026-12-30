@@ -1,30 +1,57 @@
-/** The simple pictures that can stand beside your name. site.json's "logo" picks the one visitors see. */
-export interface Mark { id: string; note: string; svg: string }
+import art from './ascii.json';
+import { escapeHtml } from './content';
 
-const box = (label: string, inner: string) => `<svg viewBox="0 0 320 320" role="img" aria-label="${label}">${inner}</svg>`;
-const ring = 'M-142 0A142 46 0 0 0 142 0';
-const craft = '<g class="craft"><circle r="25" fill="var(--bg)"/><circle r="17" fill="var(--dir)"/></g>';
+/** The signs that can stand beside your name, set in characters. site.json's "logo" picks the one visitors see. */
+export interface Mark { id: string; note: string; label: string }
+
+/** `frames` holds [characters, colours] pairs. Colours are o (orange), m (mint) and w (white), and capitals are the dim ones. */
+interface Art { cols: number; rows: number; frames: string[][] }
+const ART = art as Record<string, Art>;
 
 export const MARKS: Mark[] = [
-  {
-    id: 'orbit',
-    note: 'an orange sun with one satellite going round it',
-    svg: box('An orange sun with a satellite in orbit', `<g transform="translate(160 160) rotate(-24)">
-<path d="M-142 0A142 46 0 0 1 142 0" fill="none" stroke="var(--dir)" stroke-width="5"/>${craft.replace('craft', 'craft far')}
-<circle r="82" fill="var(--sun)"/>
-<path d="${ring}" fill="none" stroke="var(--bg)" stroke-width="15"/><path d="${ring}" fill="none" stroke="var(--dir)" stroke-width="5"/>${craft.replace('craft', 'craft near')}</g>`),
-  },
-  {
-    id: 'lock',
-    note: 'scattered detections, and the one that gets matched',
-    svg: box('A trail of dots ending in a sun inside target brackets', `<g fill="var(--dir)"><circle cx="38" cy="278" r="7"/><circle cx="66" cy="231" r="9"/><circle cx="93" cy="190" r="11"/></g>
-<circle cx="203" cy="121" r="47" fill="var(--sun)"/>
-<path d="M120 72V38H154M252 38H286V72M286 170V204H252M154 204H120V170" fill="none" stroke="var(--dir)" stroke-width="9"/>`),
-  },
-  {
-    id: 'sunrise',
-    note: 'a shell prompt, with the sun coming up on the cursor',
-    svg: box('A shell prompt with a sun rising on the cursor line', `<path d="M34 92L104 160L34 228" fill="none" stroke="var(--dir)" stroke-width="24"/>
-<path d="M140 214A73 73 0 0 1 286 214Z" fill="var(--sun)"/><path d="M128 235H298" stroke="var(--dir)" stroke-width="18"/>`),
-  },
+  { id: 'wheel', note: 'a slick on its rim, always turning', label: 'A racing wheel set in terminal characters, turning' },
+  { id: 'helmet', note: 'a race helmet with the visor down', label: 'A race helmet set in terminal characters' },
+  { id: 'engine', note: 'one cylinder, cut open and running', label: 'A piston engine set in terminal characters, running' },
+  { id: 'car', note: 'an F1 car at speed', label: 'An F1 car set in terminal characters, driving' },
 ];
+
+export function frameHtml([text, tint]: string[]): string {
+  let out = '';
+  for (let i = 0, j = 0; i < text.length; i = j) {
+    while (j < text.length && tint[j] === tint[i]) j++;
+    const part = escapeHtml(text.slice(i, j)), c = tint[i];
+    out += /[a-z]/i.test(c) ? `<i class="${c.toLowerCase()}${c < 'a' ? ' far' : ''}">${part}</i>` : part;
+  }
+  return out;
+}
+
+export const signHtml = (m: Mark) => `<div class="sign" data-sign="${m.id}" role="img" aria-label="${escapeHtml(m.label)}"><pre aria-hidden="true">${frameHtml(ART[m.id].frames[0])}</pre></div>`;
+
+/** Fits every sign inside `root` to its box and sets the moving ones going. They stop when they leave the page. */
+export function mountSigns(root: HTMLElement): void {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const box of root.querySelectorAll<HTMLElement>('.sign')) {
+    const { cols, frames } = ART[box.dataset.sign!], pre = box.firstElementChild as HTMLElement;
+    const fit = () => {
+      if (!box.clientWidth) return;
+      const ctx = document.createElement('canvas').getContext('2d')!;
+      ctx.font = `700 100px ${getComputedStyle(pre).fontFamily}`;
+      // Characters are half as wide as the lines are tall, whatever font turned up.
+      const wide = ctx.measureText('@').width / 100;
+      pre.style.fontSize = `${box.clientWidth / cols / wide}px`;
+      pre.style.lineHeight = String(wide * 2);
+    };
+    const resize = new ResizeObserver(fit);
+    resize.observe(box);
+    document.fonts?.ready.then(fit);
+    if (frames.length < 2) continue;
+    const html = frames.map(frameHtml);
+    let n = 0, shown = true;
+    const seen = new IntersectionObserver((es) => { shown = es[es.length - 1].isIntersecting; });
+    seen.observe(box);
+    const timer = setInterval(() => {
+      if (!box.isConnected) { clearInterval(timer); resize.disconnect(); seen.disconnect(); return; }
+      if (shown && !still.matches && !document.hidden) pre.innerHTML = html[n = (n + 1) % html.length];
+    }, 80);
+  }
+}

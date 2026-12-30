@@ -1,7 +1,8 @@
+import { signHtml } from './marks';
 import { escapeHtml, plainText, renderPage, type Entry, type Folder, type Page, type Site } from './content';
 
 export interface ThemeInfo { id: string; note: string }
-export interface MarkInfo { id: string; note: string; svg: string }
+export interface MarkInfo { id: string; note: string; label: string }
 export interface GameInfo { id: string; title: string; note: string }
 
 export type Effect =
@@ -74,10 +75,10 @@ export class Shell {
         `</ul><p>Start with ${this.site.startWith.map((c) => run(c)).join(' ')}</p>`,
     }),
     logo: (args) => {
-      const all = [...this.marks, { id: 'globe', note: 'a turning globe with a satellite per project', svg: '' }];
+      const all = [...this.marks, { id: 'globe', note: 'a turning globe with a satellite per project', label: '' }];
       const m = all.find((x) => x.id === args[0]?.toLowerCase());
       if (m) return { ...this.builtins.neofetch([]), effect: { type: 'logo', id: m.id } };
-      return { html: `<ul class="marks">${this.marks.map((x) => `<li>${x.svg}${run(`logo ${x.id}`, x.id)}<span>${escapeHtml(x.note)}</span></li>`).join('')}</ul><p>There is also ${run('logo globe', 'globe')}, the detailed one.</p>` };
+      return { html: `<ul class="marks">${this.marks.map((x) => `<li>${signHtml(x)}${run(`logo ${x.id}`, x.id)}<span>${escapeHtml(x.note)}</span></li>`).join('')}</ul><p>There is also ${run('logo globe', 'globe')}, with a satellite for each project.</p>` };
     },
     whoami: () => ({ html: p(`A guest, for now. ${run(this.tree[0]?.slug ?? 'help')} says who the owner is.`) }),
     pwd: () => ({ html: p(['/home/arun', ...this.cwd].join('/')) }),
