@@ -4,13 +4,13 @@ import { escapeHtml } from './content';
 /** The signs that can stand beside your name, set in characters. site.json's "logo" picks the one visitors see. */
 export interface Mark { id: string; note: string; label: string }
 
-/** `frames` holds [characters, colours] pairs. Colours are o (orange), m (mint) and w (white), and capitals are the dim ones. */
+/** `frames` holds [characters, colours] pairs. Colours are the .sign classes in style.css, and capitals are the dim ones. */
 interface Art { cols: number; rows: number; frames: string[][] }
 const ART = art as Record<string, Art>;
 
 export const MARKS: Mark[] = [
   { id: 'wheel', note: 'a slick on its rim, always turning', label: 'A racing wheel set in terminal characters, turning' },
-  { id: 'helmet', note: 'a race helmet with the visor down', label: 'A race helmet set in terminal characters' },
+  { id: 'helmet', note: 'my own helmet, visor up', label: 'A red, black and silver motorcycle helmet with its visor up, set in terminal characters' },
   { id: 'engine', note: 'one cylinder, cut open and running', label: 'A piston engine set in terminal characters, running' },
   { id: 'car', note: 'an F1 car at speed', label: 'An F1 car set in terminal characters, driving' },
 ];

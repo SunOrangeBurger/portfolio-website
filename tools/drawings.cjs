@@ -1,4 +1,5 @@
-// The drawings behind the ASCII signs. Hue picks the colour (orange, mint or white) and brightness picks how heavy the character is.
+// The drawings behind the ASCII signs. Hue picks the colour (HUES in ascii.py) and brightness picks how heavy the character is.
+// `text` puts words straight on top: [column, row, words, colour].
 const O = '#ff8000', M = '#00ff80', W = '#ffffff', g = (v) => `rgb(${v},${v},${v})`, o = (v) => `rgb(${v},${v >> 1},0)`, m = (v) => `rgb(0,${v},${v >> 1})`;
 const wheel = (cx, cy, r, deg, spokes = 6) => {
   const k = r / 220;
@@ -9,15 +10,29 @@ ${Array.from({ length: spokes }, (_, i) => `<path transform="rotate(${(i * 360) 
 <circle r="44" fill="#000"/><circle r="34" fill="${O}"/></g>`;
 };
 module.exports = {
-  helmet: { cols: 48, rows: 24, frames: 1, draw: () => `<defs><radialGradient id="s" cx=".36" cy=".16" r=".95"><stop offset="0" stop-color="#ff8000"/><stop offset=".4" stop-color="${o(200)}"/><stop offset="1" stop-color="${o(60)}"/></radialGradient>
-<linearGradient id="v" x1="0" y1="0" x2="1" y2=".8"><stop offset="0" stop-color="${m(255)}"/><stop offset=".3" stop-color="${m(170)}"/><stop offset="1" stop-color="${m(60)}"/></linearGradient>
-<clipPath id="c"><path d="M30 250C22 110 118 22 240 22C340 22 408 78 428 152L436 240L470 318C478 350 466 404 440 420C410 436 350 440 300 438C262 436 246 420 214 408L112 400C62 392 36 330 30 250Z"/></clipPath></defs>
-<g clip-path="url(#c)"><rect width="480" height="480" fill="url(#s)"/>
-<path d="M20 250C80 140 190 92 300 84L420 90V40L300 36C180 44 70 90 14 190Z" fill="#000"/><path d="M20 228C84 130 190 82 300 74L420 80V54L300 48C180 56 72 104 16 200Z" fill="${W}"/>
-<path d="M20 292L210 306C244 312 262 350 300 356L480 352V392L290 394C250 388 232 350 200 344L30 330Z" fill="#000"/><path d="M20 303L206 317C240 323 258 361 296 367L480 363V381L292 383C254 377 236 340 202 333L30 319Z" fill="${W}"/></g>
-<path d="M196 130C270 108 390 108 460 126L462 288C400 306 330 304 280 296C220 286 186 220 196 130Z" fill="#000"/>
-<path d="M220 148C290 130 380 130 434 144L446 266C396 280 330 280 288 272C240 262 214 214 220 148Z" fill="url(#v)"/><path d="M252 160C290 150 330 150 356 154L320 210L270 226C250 206 246 186 252 160Z" fill="#00ff80"/>
-<circle cx="188" cy="212" r="34" fill="#000"/><circle cx="188" cy="212" r="20" fill="${W}"/>` },
+  // Traced from photos of Arun's own helmet, visor up, in the photo's own coordinates (22.5 by 45 to a character).
+  helmet: { cols: 64, rows: 26, frames: 1,
+    text: [[18, 17, ' R I C C O ', 'c'], ...[[455, 665], [608, 745], [965, 1300], [1072, 1300], [1170, 1300]].map(([x, y]) => [Math.floor((x + 40) / 22.5), Math.floor((y - 425) / 45), 'x', 'c'])],
+    draw: () => {
+      const K = '#000078', S = '#00d8d8', C = '#ffff00', R = '#ff0000', H = '#ff00ff';
+      const visor = 'M75 530C200 470 420 440 580 455C640 560 660 640 680 720C760 780 840 860 835 950C825 1010 780 1030 740 1030L640 1010L480 950L240 690Z';
+      return `<g transform="scale(.44444) translate(40 -425)"><path d="${visor}" fill="#004c4c"/>
+<path d="M240 735C290 620 430 480 720 470C980 470 1160 640 1250 800L1340 960C1390 1040 1400 1130 1360 1200L1250 1290L1150 1370L1090 1500L1000 1565L700 1560L300 1530L40 1490C-30 1400 -30 1250 10 1160L100 1040L190 1020L480 990L480 960L340 840Z" fill="${K}" stroke="#0000ff" stroke-width="16"/>
+<path d="M70 1125L190 1050L480 1000L510 1120L130 1150Z" fill="#000022"/>
+<path d="M620 512L760 500C900 512 1020 565 1090 640L900 625L790 560L650 570Z" fill="${S}"/><path d="M700 685L880 645L1030 655C1150 720 1230 830 1275 930L1230 905L980 885L830 770Z" fill="${S}"/>
+<path d="M985 535C1090 610 1160 690 1225 790" fill="none" stroke="${C}" stroke-width="20"/>
+<path d="M410 590L590 700L880 645L800 575L735 580L640 595L540 625Z" fill="${R}"/><path d="M560 628L650 612L740 600L775 620L605 650Z" fill="#700000"/>
+<path d="M415 810L605 850V945L490 885Z" fill="${R}"/>
+<path d="M835 910L985 1000L835 970Z" fill="${H}"/>
+<path d="M835 975L990 1005L1235 930L1205 1005L960 1065L715 1108L790 1040Z" fill="${R}"/><path d="M1240 945L1315 895L1295 960L1212 1005Z" fill="${C}"/>
+<path d="M1060 1145L1270 1080V1130L1200 1265L930 1270L1000 1180Z" fill="${S}"/>
+<path d="M285 1180L440 1195L470 1170L590 1185L440 1225L265 1245Z" fill="${C}" transform="translate(0 -42)"/><path d="M820 1187L930 1150" stroke="${C}" stroke-width="12"/>
+<path d="M370 1405L820 1262L790 1330L690 1440L670 1505L340 1495Z" fill="${H}"/><path d="M880 1318L1130 1335L1060 1400L930 1455L750 1450Z" fill="${H}"/><path d="M-10 1330L265 1325L245 1380L60 1430L0 1440Z" fill="${H}"/>
+<path d="M270 1325L480 1305L745 1240L560 1328L315 1395L298 1488L38 1488L70 1430L250 1385Z" fill="${R}"/>
+<path d="M850 1455L980 1445L1080 1405L1150 1365L1100 1440L1000 1485Z" fill="${R}"/>
+<circle cx="735" cy="945" r="78" fill="#000060"/><circle cx="735" cy="945" r="46" fill="none" stroke="${S}" stroke-width="20"/>
+<path d="${visor}" fill="none" stroke="${C}" stroke-width="15"/></g>`;
+    } },
   wheel: { cols: 48, rows: 24, frames: 30, draw: (t) => wheel(240, 240, 232, t * 180) },
   engine: { cols: 48, rows: 24, frames: 24, draw: (t) => {
     const cx = 240, cy = 372, r = 50, L = 150, a = t * 2 * Math.PI, s = r * Math.sin(a), h = r * Math.cos(a), top = cy - h - Math.sqrt(L * L - s * s) - 34;

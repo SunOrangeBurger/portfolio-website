@@ -11,6 +11,6 @@
   ],
   "home": { "label": "Bangalore", "lat": 12.97, "lon": 77.59 },
   "startWith": ["projects", "research", "games", "help"],
-  "logo": "wheel",
+  "logo": "helmet",
   "defaultTheme": "sorb"
 }

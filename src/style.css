@@ -92,6 +92,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sign i { font-style: normal; color: var(--fg); }
 .sign .o { color: var(--sun); }
 .sign .m { color: var(--dir); }
+.sign .r { color: #f2383f; }
+.sign .k { color: #75687a; }
+.sign .s { color: #b9b6a8; }
+.sign .c { color: #ffffff; }
+[data-look='cyberpunk'] .sign .k { color: #4f6d74; }
+:is([data-look='pastel'], [data-look='paper']) .sign .r { color: #d01c2a; }
+:is([data-look='pastel'], [data-look='paper']) .sign .k { color: #1f1b22; }
+:is([data-look='pastel'], [data-look='paper']) .sign .s { color: #77746a; }
+:is([data-look='pastel'], [data-look='paper']) .sign .c { color: #5d5a66; }
 .sign .far { opacity: .62; }
 .out .marks { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 36px; align-items: end; }
 .marks li { display: flex; flex-direction: column; align-items: flex-start; }
